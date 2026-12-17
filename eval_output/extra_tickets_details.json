@@ -1,0 +1,201 @@
+{
+  "module_accuracy": 0.75,
+  "latency_ms": {
+    "p50": 9.23,
+    "p95": 26.19,
+    "max": 26.19,
+    "share_under_15s": 1.0
+  },
+  "confidence_check": {
+    "mean_conf_when_correct_source_cited": 0.76,
+    "mean_conf_when_no_or_wrong_source": 0.547
+  },
+  "tickets": [
+    {
+      "ticket_id": "T-30001",
+      "wrong": [],
+      "predicted": {
+        "solvable": true,
+        "clear": true,
+        "technical": false,
+        "module": "finance",
+        "citations": [
+          "T-10001"
+        ],
+        "confidence": 0.93
+      },
+      "gold": {
+        "solvable": true,
+        "clear": true,
+        "technical": false,
+        "module": "finance",
+        "sources": [
+          "T-10001",
+          "MOD-FINANCE"
+        ]
+      }
+    },
+    {
+      "ticket_id": "T-30002",
+      "wrong": [],
+      "predicted": {
+        "solvable": true,
+        "clear": true,
+        "technical": true,
+        "module": "inventory",
+        "citations": [
+          "T-10002",
+          "T-10015"
+        ],
+        "confidence": 0.97
+      },
+      "gold": {
+        "solvable": true,
+        "clear": true,
+        "technical": true,
+        "module": "inventory",
+        "sources": [
+          "T-10002",
+          "T-10015"
+        ]
+      }
+    },
+    {
+      "ticket_id": "T-30003",
+      "wrong": [
+        "module"
+      ],
+      "predicted": {
+        "solvable": true,
+        "clear": false,
+        "technical": false,
+        "module": "procurement",
+        "citations": [
+          "MOD-PROCUREMENT",
+          "MOD-INVENTORY"
+        ],
+        "confidence": 0.24
+      },
+      "gold": {
+        "solvable": true,
+        "clear": false,
+        "technical": false,
+        "module": "other",
+        "sources": []
+      }
+    },
+    {
+      "ticket_id": "T-30004",
+      "wrong": [],
+      "predicted": {
+        "solvable": false,
+        "clear": true,
+        "technical": false,
+        "module": "hr_payroll",
+        "citations": [],
+        "confidence": 0.9
+      },
+      "gold": {
+        "solvable": false,
+        "clear": true,
+        "technical": false,
+        "module": "hr_payroll",
+        "sources": []
+      }
+    },
+    {
+      "ticket_id": "T-30005",
+      "wrong": [],
+      "predicted": {
+        "solvable": false,
+        "clear": true,
+        "technical": false,
+        "module": "other",
+        "citations": [],
+        "confidence": 0.9
+      },
+      "gold": {
+        "solvable": false,
+        "clear": true,
+        "technical": false,
+        "module": "other",
+        "sources": []
+      }
+    },
+    {
+      "ticket_id": "T-30006",
+      "wrong": [
+        "module"
+      ],
+      "predicted": {
+        "solvable": true,
+        "clear": true,
+        "technical": false,
+        "module": "inventory",
+        "citations": [
+          "MOD-SALES"
+        ],
+        "confidence": 0.62
+      },
+      "gold": {
+        "solvable": true,
+        "clear": true,
+        "technical": false,
+        "module": "sales",
+        "sources": [
+          "MOD-SALES"
+        ]
+      }
+    },
+    {
+      "ticket_id": "T-30007",
+      "wrong": [],
+      "predicted": {
+        "solvable": true,
+        "clear": true,
+        "technical": true,
+        "module": "procurement",
+        "citations": [],
+        "confidence": 0.15
+      },
+      "gold": {
+        "solvable": true,
+        "clear": true,
+        "technical": true,
+        "module": "procurement",
+        "sources": []
+      }
+    },
+    {
+      "ticket_id": "T-30008",
+      "wrong": [],
+      "predicted": {
+        "solvable": true,
+        "clear": true,
+        "technical": false,
+        "module": "procurement",
+        "citations": [
+          "T-10048"
+        ],
+        "confidence": 0.52
+      },
+      "gold": {
+        "solvable": true,
+        "clear": true,
+        "technical": false,
+        "module": "procurement",
+        "sources": [
+          "T-10048"
+        ]
+      }
+    }
+  ],
+  "wall_time_s": 0.083,
+  "metrics": {
+    "solvability_accuracy": 1.0,
+    "clarity_f1": 1.0,
+    "technical_routing_f1": 1.0,
+    "citation_hit_rate": 1.0,
+    "avg_cost_usd_per_ticket": 0.0
+  }
+}
