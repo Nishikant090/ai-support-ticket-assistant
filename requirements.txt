@@ -1,0 +1,2 @@
+# The assistant uses only the Python standard library (Python 3.10+).
+# Optional: install requirements-llm.txt to enable the Claude step (USE_LLM=1).

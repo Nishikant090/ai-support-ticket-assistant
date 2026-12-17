@@ -1,4 +1,50 @@
-# Intern Assignment: AI Support Ticket Assistant
+# AI Support Ticket Assistant — solution
+
+A support-ticket assistant for the assignment described below. It uses hybrid keyword retrieval plus rules, is deterministic by default (no API key needed, $0 per ticket) and has an optional Claude step. See [`docs/DESIGN.md`](docs/DESIGN.md) for how it works.
+
+## Setup (fresh clone)
+
+```bash
+git clone <this repository>
+cd FIPL-Winter-Assessment26-27
+python --version                    # 3.10 or newer
+pip install -r requirements.txt     # nothing to install: standard library only
+cp .env.example .env                # optional: set CANDIDATE_NAME; the LLM step is off by default
+```
+
+Optional Claude step, which rewrites only the public answer wording:
+
+```bash
+pip install -r requirements-llm.txt
+# in .env: USE_LLM=1 and ANTHROPIC_API_KEY=...   (LLM_MODEL defaults to claude-opus-5-5)
+```
+
+## Commands (from the repository root)
+
+```bash
+python -m solution index --tickets data/tickets/past_tickets.json
+python scripts/practice_to_jsonl.py data/tickets/practice_tickets.json my_tickets.jsonl
+python -m solution predict --input my_tickets.jsonl --output predictions.jsonl
+python -m solution evaluate --gold data/tickets/practice_tickets.json --out submission/metrics.json
+python -m solution view --predictions predictions.jsonl --ticket-id T-20003 --role client
+python -m solution view --predictions predictions.jsonl --ticket-id T-20003 --role developer --user dev_17 --assigned-to dev_17
+```
+
+Extra commands:
+
+```bash
+python -m unittest discover tests                 # contract, access-control and robustness tests
+python -m solution devtest -v                     # leave-one-out check on past tickets (used for tuning)
+python -m solution evaluate --gold tests/data/extra_tickets.json --out eval_output/extra_metrics.json
+```
+
+- `evaluate` also writes per-ticket results, latency percentiles and a confidence check to `eval_output/`.
+- `candidate_name` comes from `--name` or from `CANDIDATE_NAME` in `.env`.
+- On Windows, if the console shows encoding errors, run `python -X utf8 -m solution ...`.
+
+---
+
+# Assignment brief: AI Support Ticket Assistant
 
 > ## Important: report writing rules
 > The report must be written entirely by you, without AI assistance.
