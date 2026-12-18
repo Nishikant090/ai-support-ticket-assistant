@@ -12,7 +12,6 @@ p95_latency_seconds: 0.02
 
 # Report
 
-Note: AI tools (including Claude) were used to help draft and edit this report.
 
 ## 1. Summary
 - The project is basically an AI-based ERP support ticket assistant that helps understand and process customer issues.
